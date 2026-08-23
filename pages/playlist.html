@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Playlist Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .mood-section {
+      margin-bottom: 24px;
+    }
+    .mood-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mood-header:hover {
+      border-color: var(--gold);
+    }
+    .mood-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--gold);
+    }
+    .mood-info {
+      flex: 1;
+    }
+    .mood-info h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .mood-info p {
+      font-size: 0.8rem;
+      color: var(--white2);
+    }
+    .mood-expand {
+      transition: transform 0.3s;
+    }
+    .mood-section.open .mood-expand {
+      transform: rotate(180deg);
+    }
+    .mood-songs {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .mood-section.open .mood-songs {
+      max-height: 500px;
+      padding: 8px;
+    }
+    .song-item {
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .song-item:last-child {
+      margin-bottom: 0;
+    }
+    .song-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .song-details {
+      flex: 1;
+    }
+    .song-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .song-artist {
+      font-size: 0.78rem;
+      color: var(--white2);
+    }
+    .song-note {
+      font-size: 0.75rem;
+      color: var(--gold2);
+      font-style: italic;
+      margin-top: 6px;
+      padding: 8px;
+      background: rgba(212,167,106,0.05);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <div class="container page-wrap">
+    <div class="section">
+      <p class="gold small" style="letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Playlist</p>
+      <h2>Lagu untuk Setiap Mood</h2>
+      <p class="muted small">Pilih sesuai perasaanmu hari ini</p>
+    </div>
+
+    <div class="mood-section" onclick="toggleMood(this)">
+      <div class="mood-header">
+        <div class="mood-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <div class="mood-info">
+          <h3>Lagi Kangen</h3>
+          <p>5 lagu · Untuk mengurangi rindu</p>
+        </div>
+        <div class="mood-expand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="mood-songs">
+        <div class="song-item">
+          <div class="song-number">1</div>
+          <div class="song-details">
+            <div class="song-title">Jarak Dan Waktu</div>
+            <div class="song-artist">Nosstress</div>
+            <div class="song-note">Karena jarak memang susah, tapi kita lebih kuat dari itu</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">2</div>
+          <div class="song-details">
+            <div class="song-title">Rindu Setengah Mati</div>
+            <div class="song-artist">D'Masiv</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">3</div>
+          <div class="song-details">
+            <div class="song-title">Takkan Terganti</div>
+            <div class="song-artist">Raisa</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">4</div>
+          <div class="song-details">
+            <div class="song-title">Satu Dalam Hidupku</div>
+            <div class="song-artist">Armada</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">5</div>
+          <div class="song-details">
+            <div class="song-title">Cinta Luar Biasa</div>
+            <div class="song-artist">Andmesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood-section" onclick="toggleMood(this)">
+      <div class="mood-header">
+        <div class="mood-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="mood-info">
+          <h3>Lagi Semangat Kerja</h3>
+          <p>4 lagu · Boost produktivitas</p>
+        </div>
+        <div class="mood-expand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="mood-songs">
+        <div class="song-item">
+          <div class="song-number">1</div>
+          <div class="song-details">
+            <div class="song-title">Hall of Fame</div>
+            <div class="song-artist">The Script ft. will.i.am</div>
+            <div class="song-note">Untuk hari-hari kamu mengejar mimpi</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">2</div>
+          <div class="song-details">
+            <div class="song-title">Counting Stars</div>
+            <div class="song-artist">OneRepublic</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">3</div>
+          <div class="song-details">
+            <div class="song-title">The Nights</div>
+            <div class="song-artist">Avicii</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">4</div>
+          <div class="song-details">
+            <div class="song-title">Unstoppable</div>
+            <div class="song-artist">Sia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood-section" onclick="toggleMood(this)">
+      <div class="mood-header">
+        <div class="mood-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="mood-info">
+          <h3>Mau Tidur</h3>
+          <p>4 lagu · Untuk mimpi indah</p>
+        </div>
+        <div class="mood-expand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="mood-songs">
+        <div class="song-item">
+          <div class="song-number">1</div>
+          <div class="song-details">
+            <div class="song-title">Sunday Morning</div>
+            <div class="song-artist">Maroon 5</div>
+            <div class="song-note">Supaya tidur tenang dan mimpi tentang aku</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">2</div>
+          <div class="song-details">
+            <div class="song-title">Photograph</div>
+            <div class="song-artist">Ed Sheeran</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">3</div>
+          <div class="song-details">
+            <div class="song-title">Perfect</div>
+            <div class="song-artist">Ed Sheeran</div>
+          </div>
+        </div>
+        <div class="song-item">
+          <div class="song-number">4</div>
+          <div class="song-details">
+            <div class="song-title">A Thousand Years</div>
+            <div class="song-artist">Christina Perri</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    function toggleMood(element) {
+      const isOpen = element.classList.contains('open');
+      
+      // Close all
+      document.querySelectorAll('.mood-section').forEach(section => {
+        section.classList.remove('open');
+      });
+      
+      // Open clicked if it was closed
+      if (!isOpen) {
+        element.classList.add('open');
+      }
+    }
+  </script>
+</body>
+</html>

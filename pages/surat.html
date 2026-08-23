@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surat Untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    body { overflow-x: hidden; }
+    
+    .envelope-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    /* Amplop */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1.6/1;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.02);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2a2520 0%, #1a1816 100%);
+      border: 1px solid rgba(212,167,106,0.3);
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Tutup amplop */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(135deg, #2a2520 0%, #1a1816 100%);
+      border: 1px solid rgba(212,167,106,0.3);
+      border-radius: 8px 8px 0 0;
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 190px solid transparent;
+      border-right: 190px solid transparent;
+      border-bottom: 95px solid var(--bg);
+    }
+
+    /* Label di tengah amplop */
+    .envelope-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .envelope-label h2 {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .envelope-label p {
+      font-size: 0.85rem;
+      color: var(--white2);
+      font-style: italic;
+    }
+
+    /* Surat di dalam */
+    .letter-paper {
+      position: absolute;
+      top: 15%;
+      left: 5%;
+      right: 5%;
+      bottom: 10%;
+      background: #f5f0eb;
+      border-radius: 6px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+      z-index: 1;
+      transform: translateY(0);
+      transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) 0.2s;
+    }
+
+    /* State terbuka */
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wrapper.opened .envelope-label {
+      opacity: 0;
+    }
+
+    .envelope-wrapper.opened .letter-paper {
+      transform: translateY(-120%);
+    }
+
+    /* Konten surat */
+    .letter-content {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease 1s;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .letter-content.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .letter-header h1 {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .letter-header .date {
+      font-size: 0.85rem;
+      color: var(--white2);
+      font-style: italic;
+    }
+
+    .letter-body {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+    }
+
+    .letter-body p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-body p.opening {
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p.closing {
+      font-style: italic;
+      margin-top: 32px;
+      text-align: right;
+      color: var(--gold);
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: rgba(245,240,235,0.4);
+      text-align: center;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Konten surat */
+    .letter-content {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease 1s;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .letter-content.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .letter-header h1 {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .letter-header .date {
+      font-size: 0.85rem;
+      color: var(--white2);
+      font-style: italic;
+    }
+
+    .letter-body {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+    }
+
+    .letter-body p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-body p.opening {
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p.closing {
+      font-style: italic;
+      margin-top: 32px;
+      text-align: right;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <!-- Amplop -->
+  <div class="envelope-container" id="envelopeContainer">
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="letter-paper"></div>
+      <div class="envelope-label">
+        <h2>Surat Untukmu</h2>
+        <p>Tap untuk membuka</p>
+      </div>
+    </div>
+    <p class="hint">Ketuk amplop untuk membuka surat</p>
+  </div>
+
+  <!-- Konten Surat -->
+  <div class="letter-content" id="letterContent">
+    <div class="letter-inner">
+      <div class="letter-header">
+        <h1>Surat dari Naisya</h1>
+        <p class="date">24 Agustus 2026</p>
+      </div>
+
+      <div class="letter-body">
+        <p class="opening">happy birthday, sayang 🤍</p>
+
+        <p>Aku nggak tahu harus mulai dari mana, tapi kayaknya aku mau mulai dari hal yang paling sederhana dulu: selamat ulang tahun, ya.</p>
+
+        <p>Hari ini kamu bertambah umur, dan aku seneng banget masih bisa ada di salah satu bagian dari perjalanan hidup kamu. Bahkan kalau dipikir-pikir, kita baru kenal sekitar 8 bulan, tapi rasanya udah banyak banget hal yang kita lewatin bareng. Banyak banget cerita yang kalau diingat sekarang bisa bikin aku senyum sendiri, tapi ada juga yang kalau diingat malah bikin aku mikir, "kok dulu kita bisa berantem gara-gara itu sih?"</p>
+
+        <p>Dari awal kenal sampai sekarang, ternyata banyak banget yang berubah. Awalnya cuma dua orang yang mungkin nggak kepikiran bakal sejauh ini, terus tiba-tiba sekarang aku punya seseorang yang aku cari setiap hari, yang aku tunggu kabarnya, yang kalau lama nggak ketemu rasanya kangen banget.</p>
+
+        <p>Dan ya, hubungan kita juga nggak selalu manis.</p>
+
+        <p>Kita udah pernah berantem, salah paham, ngambek-ngambekan, marah, kecewa, bahkan mungkin pernah ada di titik di mana kita sama-sama capek. Aku juga sadar aku nggak selalu jadi pasangan yang gampang dihadapi. Kadang aku banyak maunya, kadang terlalu kepikiran sesuatu, kadang bisa tiba-tiba bad mood, dan mungkin ada beberapa hal dari aku yang bikin kamu kesel juga.</p>
+
+        <p>Tapi anehnya, setelah semua itu, kita masih terus sampai di sini.</p>
+
+        <p>Masih ngobrol. Masih ketemu. Masih saling kangen. Masih saling cari. Masih saling ganggu juga pastinya. Dan mungkin justru dari situ aku sadar kalau aku nggak cuma sayang sama kamu di saat semuanya gampang. Aku juga sayang sama kamu di saat kita lagi sama-sama capek dan hubungan kita lagi nggak baik-baik aja.</p>
+
+        <p>Aku juga mau bilang makasih.</p>
+
+        <p>Makasih karena selama ini kamu selalu berusaha buat aku dan buat kita. Apalagi kita LDR, Jakarta–Gresik. Jujur, aku tahu itu nggak gampang. Kita nggak bisa ketemu kapan pun kita mau. Kalau kangen, ya paling cuma bisa chat, telepon, atau video call. Dan untuk bisa ketemu pun kamu harus benar-benar nyiapin waktu, tenaga, dan banyak hal lainnya.</p>
+
+        <p>Tapi kamu tetap datang.</p>
+
+        <p>Setiap bulan kamu masih mengusahakan buat ke sini, ketemu aku, nemenin aku, bahkan ketika mungkin kamu sendiri lagi capek atau ada banyak hal yang harus kamu pikirin.</p>
+
+        <p>Dan mungkin aku nggak selalu bilang langsung, tapi aku benar-benar menghargai itu.</p>
+
+        <p>Aku menghargai setiap perjalanan yang kamu tempuh buat ketemu aku. Aku menghargai waktu yang kamu kasih. Aku menghargai hal-hal kecil yang kamu lakukan yang kadang mungkin menurut kamu biasa aja, tapi buat aku sebenarnya berarti banget.</p>
+
+        <p>Kadang aku suka lupa kalau sebenarnya aku punya seseorang yang mau mengusahakan sejauh itu cuma buat bisa ketemu aku.</p>
+
+        <p>Jadi kalau selama ini aku masih sering merasa kurang, masih sering banyak minta, atau masih suka membandingkan hubungan kita sama hubungan orang lain, aku minta maaf. Bukan berarti semua usaha kamu nggak cukup. Kadang aku aja yang masih belajar buat melihat dan menghargai apa yang sebenarnya sudah aku punya.</p>
+
+        <p>Dan salah satu hal yang aku punya sekarang adalah kamu.</p>
+
+        <p>Aku bersyukur banget bisa kenal kamu.</p>
+
+        <p>Bersyukur bisa ketemu kamu di antara banyak banget orang di dunia ini. Bersyukur bisa punya orang yang bisa aku ceritain banyak hal, dari hal penting sampai hal nggak penting sama sekali. Bersyukur punya orang yang bisa bikin aku seneng, ketawa, kesel, kangen, bahkan kadang bikin aku pengen ngomel juga. Tapi dari semua itu, aku paling bersyukur karena kamu selalu berusaha buat tetap ada.</p>
+
+        <p>Aku nggak tahu nanti hubungan kita bakal seperti apa. Aku nggak tahu setelah ini bakal ada berapa banyak hal yang harus kita lewatin lagi. Mungkin kita bakal masih sering berantem. Mungkin bakal ada masa di mana kita sama-sama sibuk dan susah ketemu. Mungkin bakal ada hari di mana kita merasa capek.</p>
+
+        <p>Tapi aku berharap, sesulit apa pun nanti, kita tetap mau memilih satu sama lain.</p>
+
+        <p>Aku nggak butuh hubungan yang selalu sempurna. Aku cuma mau kita tetap jadi dua orang yang kalau ada masalah, berusaha menyelesaikannya. Kalau salah, mau minta maaf. Kalau salah paham, mau menjelaskan. Kalau lagi capek, mau bilang. Dan kalau lagi sama-sama nggak baik-baik aja, semoga kita nggak buru-buru menyerah.</p>
+
+        <p>Karena jujur, aku masih mau punya banyak cerita sama kamu.</p>
+
+        <p>Masih mau pergi ke banyak tempat sama kamu. Masih mau makan bareng, jalan-jalan, foto-foto yang ujung-ujungnya mungkin ada beberapa foto jelek juga. Masih mau nunggu kamu datang dari Jakarta, masih mau ngerasain senengnya ketemu kamu setelah lama nggak ketemu.</p>
+
+        <p>Aku bahkan masih mau berantem sama kamu karena hal-hal kecil yang nanti mungkin kalau diingat malah kita ketawain bareng. HAHAHA.</p>
+
+        <p>Aku mau kita punya lebih banyak "ternyata kita pernah sejauh ini ya" di masa depan.</p>
+
+        <p>Dan di ulang tahun kamu kali ini, aku cuma mau kamu tahu kalau aku bangga sama kamu. Aku mungkin nggak selalu tahu semua hal yang kamu pikirin atau semua hal yang sedang kamu perjuangkan, tapi aku harap kamu tahu kalau aku akan selalu senang melihat kamu berkembang dan menjadi versi diri kamu yang lebih baik.</p>
+
+        <p>Semoga di umur kamu yang sekarang, semua hal yang kamu inginkan bisa pelan-pelan tercapai. Semoga kamu selalu sehat, dimudahkan dalam segala urusan, dikelilingi orang-orang baik, dan selalu punya alasan untuk bahagia.</p>
+
+        <p>Dan semoga aku masih bisa ada di dalam cerita-cerita kamu setelah ini.</p>
+
+        <p>Karena kalau boleh jujur, aku nggak cuma mau jadi seseorang yang ada di cerita kamu selama 8 bulan ini.</p>
+
+        <p>Aku masih mau ada di banyak cerita setelahnya.</p>
+
+        <p>Aku mau nanti kita bisa lihat lagi semua foto, chat, video, dan kenangan kita dari sekarang, terus ketawa sambil bilang, "ternyata dulu kita pernah sejauh ini ya."</p>
+
+        <p>Dari yang awalnya cuma kenal, terus dekat, terus jadi pacar, terus LDR Jakarta–Gresik, terus harus saling nunggu cuma buat ketemu beberapa jam atau beberapa hari.</p>
+
+        <p>Dan kalau nanti kita sampai di titik itu, aku harap orangnya masih kamu.</p>
+
+        <p>Masih kamu yang aku tunggu. Masih kamu yang aku cari. Masih kamu yang aku ceritain ke orang-orang. Masih kamu yang bikin aku kesel tapi juga paling aku kangenin. Dan masih kamu yang setiap kali datang, selalu berhasil bikin aku merasa, "oh, akhirnya kamu di sini."</p>
+
+        <p>Thank you for these 8 months, sayang.</p>
+
+        <p>Thank you for every little thing you've done for me. Thank you for every effort. Thank you for every visit. Thank you for every laugh, every stupid joke, every argument, every apology, every hug, and every moment we've had together.</p>
+
+        <p>Aku nggak tahu apakah aku sudah cukup sering bilang ini atau belum, tapi aku sayang banget sama kamu.</p>
+
+        <p>Dan aku harap kamu nggak pernah lupa kalau sejauh ini, dari semua hal yang kita lewati, aku tetap bersyukur karena pada akhirnya aku memilih kamu, dan kamu memilih aku.</p>
+
+        <p>Happy birthday, my love.</p>
+
+        <p>Semoga tahun ini jadi tahun yang baik buat kamu.</p>
+
+        <p>Semoga kamu selalu bahagia.</p>
+
+        <p>Dan kalau boleh sedikit egois, semoga di banyak kebahagiaan kamu nanti, aku masih boleh jadi salah satunya.</p>
+
+        <p class="closing">I love you, always. 🤍<br/>— Naisya</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    let isOpening = false;
+
+    function openEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+
+      const envelope = document.getElementById('envelope');
+      const envelopeContainer = document.getElementById('envelopeContainer');
+      const letterContent = document.getElementById('letterContent');
+      const hint = document.querySelector('.hint');
+
+      // Hapus hint
+      if (hint) hint.style.display = 'none';
+
+      // Tambah class opened
+      envelope.classList.add('opened');
+      envelope.style.cursor = 'default';
+
+      // Setelah animasi selesai, hide amplop dan show surat
+      setTimeout(() => {
+        envelopeContainer.style.display = 'none';
+        letterContent.classList.add('visible');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice Note & Nyanyian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .voice-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    }
+    .voice-card.special { border-color: var(--gold); background: linear-gradient(135deg, #1a1200, #1a1a1a); }
+    .voice-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .voice-icon { font-size: 1.8rem; }
+    .voice-title { flex: 1; }
+    .voice-title h3 { font-size: 0.95rem; color: var(--white); margin-bottom: 2px; }
+    .voice-title p { font-size: 0.75rem; color: var(--white2); }
+    .voice-desc { font-family: var(--font-main); font-style: italic; font-size: 0.85rem; color: var(--white2); line-height: 1.6; margin-bottom: 12px; }
+    .voice-player { width: 100%; margin-top: 8px; }
+    .placeholder-audio {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; text-align: center;
+      font-size: 0.8rem; color: var(--white2);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">← <span>Kembali</span></a>
+  </nav>
+
+  <div class="container page-wrap">
+    <div class="section">
+      <h2>Voice Note & Nyanyian</h2>
+      <p class="muted small">Suara aku, khusus buat kamu</p>
+    </div>
+
+    <!-- Voice Note 1 -->
+    <div class="voice-card special">
+      <div class="voice-header">
+        <span class="voice-icon">🎤</span>
+        <div class="voice-title">
+          <h3>Selamat Ulang Tahun</h3>
+          <p>Durasi: 1:30</p>
+        </div>
+      </div>
+      <p class="voice-desc">
+        Ucapan ulang tahun langsung dari hati. Dengerin sampai habis ya.
+      </p>
+      <div class="placeholder-audio">
+        Audio file: birthday-wish.mp3<br/>
+        <span class="small muted">(Upload file audio ke folder assets/audio/)</span>
+      </div>
+      <!-- <audio class="voice-player" controls><source src="../assets/audio/birthday-wish.mp3" type="audio/mpeg">Browser tidak support audio.</audio> -->
+    </div>
+
+    <!-- Voice Note 2 -->
+    <div class="voice-card">
+      <div class="voice-header">
+        <span class="voice-icon">💬</span>
+        <div class="voice-title">
+          <h3>Pesan Waktu Kamu Lagi Sedih</h3>
+          <p>Durasi: 2:00</p>
+        </div>
+      </div>
+      <p class="voice-desc">
+        Dengerin ini kalau kamu lagi down atau butuh semangat.
+      </p>
+      <div class="placeholder-audio">
+        Audio file: cheering-up.mp3<br/>
+        <span class="small muted">(Upload file audio ke folder assets/audio/)</span>
+      </div>
+    </div>
+
+    <!-- Nyanyian 1 -->
+    <div class="voice-card">
+      <div class="voice-header">
+        <span class="voice-icon">🎵</span>
+        <div class="voice-title">
+          <h3>Nyanyi: Cinta Luar Biasa</h3>
+          <p>Durasi: 3:45</p>
+        </div>
+      </div>
+      <p class="voice-desc">
+        Aku coba nyanyi buat kamu. Maaf kalau fals, tapi ini dari hati.
+      </p>
+      <div class="placeholder-audio">
+        Audio file: singing-cinta-luar-biasa.mp3<br/>
+        <span class="small muted">(Upload file audio ke folder assets/audio/)</span>
+      </div>
+    </div>
+
+    <!-- Voice Note 3 -->
+    <div class="voice-card">
+      <div class="voice-header">
+        <span class="voice-icon">🌙</span>
+        <div class="voice-title">
+          <h3>Selamat Malam Sayang</h3>
+          <p>Durasi: 1:00</p>
+        </div>
+      </div>
+      <p class="voice-desc">
+        Voice note buat nemenin kamu tidur. Good night message khusus.
+      </p>
+      <div class="placeholder-audio">
+        Audio file: goodnight.mp3<br/>
+        <span class="small muted">(Upload file audio ke folder assets/audio/)</span>
+      </div>
+    </div>
+
+    <!-- Nyanyian 2 -->
+    <div class="voice-card">
+      <div class="voice-header">
+        <span class="voice-icon">🎶</span>
+        <div class="voice-title">
+          <h3>Nyanyi: Jarak Dan Waktu</h3>
+          <p>Durasi: 4:20</p>
+        </div>
+      </div>
+      <p class="voice-desc">
+        Lagu yang relate banget sama kita. LDR anthem.
+      </p>
+      <div class="placeholder-audio">
+        Audio file: singing-jarak-dan-waktu.mp3<br/>
+        <span class="small muted">(Upload file audio ke folder assets/audio/)</span>
+      </div>
+    </div>
+
+    <div class="section" style="text-align:center;padding-top:20px">
+      <p class="small muted" style="font-style:italic">
+        Catatan: Upload file audio mp3 ke folder <strong>assets/audio/</strong> lalu aktifkan tag audio di atas
+      </p>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+</body>
+</html>

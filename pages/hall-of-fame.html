@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hall of Fame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .fame-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+      padding: 20px 16px 60px;
+    }
+    .fame-item {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .fame-image {
+      width: 100%; aspect-ratio: 1/1;
+      background: var(--bg); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .fame-image img { width: 100%; height: 100%; object-fit: cover; }
+    .fame-caption {
+      padding: 14px 16px;
+    }
+    .fame-caption h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 6px; }
+    .fame-caption p { font-family: var(--font-main); font-style: italic; font-size: 0.85rem; color: var(--white2); line-height: 1.5; }
+    .empty-state {
+      text-align: center; padding: 60px 24px;
+      color: var(--white2);
+    }
+    .empty-state .icon { font-size: 4rem; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">← <span>Kembali</span></a>
+  </nav>
+
+  <div class="container page-wrap">
+    <div class="section">
+      <h2>Hall of Fame</h2>
+      <p class="muted small">Momen-momen kocak & legendaris kita</p>
+    </div>
+  </div>
+
+  <div class="fame-grid">
+    
+    <!-- Item 1 - placeholder -->
+    <div class="fame-item">
+      <div class="fame-image">
+        <span>📸</span>
+      </div>
+      <div class="fame-caption">
+        <h3>Screenshot Chat Lucu #1</h3>
+        <p>Masih inget ga waktu kamu typo sampe aku ketawa 10 menit? Legendary moment.</p>
+      </div>
+    </div>
+
+    <!-- Item 2 - placeholder -->
+    <div class="fame-item">
+      <div class="fame-image">
+        <span>💬</span>
+      </div>
+      <div class="fame-caption">
+        <h3>Typo Terbaik</h3>
+        <p>Typo yang ga disengaja tapi jadi lucu banget. Hall of fame worthy.</p>
+      </div>
+    </div>
+
+    <!-- Item 3 - placeholder -->
+    <div class="fame-item">
+      <div class="fame-image">
+        <span>😂</span>
+      </div>
+      <div class="fame-caption">
+        <h3>Foto Absurd</h3>
+        <p>Foto yang receh tapi bikin ketawa setiap kali diliat.</p>
+      </div>
+    </div>
+
+    <!-- Item 4 - placeholder -->
+    <div class="fame-item">
+      <div class="fame-image">
+        <span>🤣</span>
+      </div>
+      <div class="fame-caption">
+        <h3>Momen Cringe</h3>
+        <p>Cringe tapi lucu. Ini kenapa kita compatible.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="empty-state">
+    <div class="icon">🏆</div>
+    <p style="font-family:var(--font-main);font-style:italic;line-height:1.6">
+      Tambahkan screenshot chat lucu, foto absurd, atau typo legendaris<br/>
+      dengan upload ke folder ini dan update HTML-nya
+    </p>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+</body>
+</html>

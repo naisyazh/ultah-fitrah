@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voucher Couple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .voucher-card {
+      background: var(--bg3);
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .voucher-card::before,
+    .voucher-card::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--bg);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .voucher-card::before {
+      left: -12px;
+    }
+    .voucher-card::after {
+      right: -12px;
+    }
+    .voucher-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .voucher-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1a1200, #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .voucher-info {
+      flex: 1;
+    }
+    .voucher-code {
+      display: inline-block;
+      background: var(--bg);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .voucher-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .voucher-desc {
+      font-size: 0.85rem;
+      color: var(--white2);
+      line-height: 1.6;
+    }
+    .voucher-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .voucher-valid {
+      font-size: 0.75rem;
+      color: var(--white2);
+    }
+    .voucher-status {
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(212,167,106,0.1);
+      color: var(--gold);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <div class="container page-wrap">
+    <div class="section">
+      <p class="gold small" style="letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Voucher</p>
+      <h2>Kupon Spesial Untukmu</h2>
+      <p class="muted small">Bisa dipakai kapan saja, tanpa expired</p>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">RANT001</span>
+          <div class="voucher-title">1x Bebas Nge-rant</div>
+          <p class="voucher-desc">Cerita apapun tanpa dipotong, aku dengerin sampai selesai. Dijamin ga bakal di-skip atau di-judge.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">FOOD002</span>
+          <div class="voucher-title">1x Traktir Makan</div>
+          <p class="voucher-desc">Pilih tempat favorit kamu, aku yang bayar. Ga peduli mahal atau murah, yang penting kita makan bareng.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+            <polyline points="17 2 12 7 7 2"></polyline>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">VCALL003</span>
+          <div class="voucher-title">1x Video Call Sampai Ketiduran</div>
+          <p class="voucher-desc">Video call sepuasnya sampai salah satu dari kita ketiduran duluan. Ga peduli berapa lama, yang penting bareng.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="2" y1="7" x2="7" y2="7"></line>
+            <line x1="2" y1="17" x2="7" y2="17"></line>
+            <line x1="17" y1="17" x2="22" y2="17"></line>
+            <line x1="17" y1="7" x2="22" y2="7"></line>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">MOVIE004</span>
+          <div class="voucher-title">1x Bebas Pilih Film</div>
+          <p class="voucher-desc">Kamu pilih film apapun yang kamu mau nonton, aku ikut. Bahkan kalau itu film romance yang kamu tau aku ga suka.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">PLAN005</span>
+          <div class="voucher-title">1x Bebas Nentuin Agenda</div>
+          <p class="voucher-desc">Satu hari penuh kita ngikutin planning-mu. Mau kemana, makan apa, ngapain aja, semua terserah kamu.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <div class="voucher-header">
+        <div class="voucher-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <div class="voucher-info">
+          <span class="voucher-code">MAAF006</span>
+          <div class="voucher-title">1x Aku yang Minta Maaf Duluan</div>
+          <p class="voucher-desc">Bahkan kalau kamu yang salah, aku bakal minta maaf duluan. Karena kadang ego ga sepenting kita berdua.</p>
+        </div>
+      </div>
+      <div class="voucher-footer">
+        <span class="voucher-valid">Berlaku selamanya</span>
+        <span class="voucher-status">Aktif</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+</body>
+</html>

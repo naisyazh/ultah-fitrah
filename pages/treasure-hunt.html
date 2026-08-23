@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Treasure Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .hunt-hero {
+      text-align: center; padding: 40px 24px 24px;
+      background: radial-gradient(ellipse at top, #1a0a00 0%, var(--bg) 65%);
+    }
+    .hunt-progress {
+      display: flex; gap: 8px; justify-content: center;
+      margin: 20px 0;
+    }
+    .progress-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--border); transition: all 0.3s;
+    }
+    .progress-dot.active { background: var(--gold); transform: scale(1.3); }
+    
+    .clue-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 20px;
+      margin: 20px; text-align: center;
+    }
+    .clue-icon { font-size: 3rem; margin-bottom: 16px; }
+    .clue-number { font-size: 0.75rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .clue-text {
+      font-family: var(--font-main); font-style: italic;
+      font-size: 1rem; color: var(--white); line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .answer-input {
+      width: 100%; max-width: 300px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--white); padding: 12px; border-radius: 8px;
+      font-size: 0.95rem; text-align: center; margin-bottom: 12px;
+    }
+    .answer-input:focus { outline: none; border-color: var(--gold); }
+    .hint-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--white2); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.8rem; cursor: pointer; margin-top: 8px;
+    }
+    .hint-text {
+      display: none; margin-top: 12px; padding: 12px;
+      background: var(--bg); border-radius: 8px;
+      font-size: 0.8rem; color: var(--gold); font-style: italic;
+    }
+    .hint-text.show { display: block; }
+    
+    .treasure-final {
+      display: none; background: linear-gradient(135deg, #1a1200, #1a1a1a);
+      border: 2px solid var(--gold); border-radius: 16px;
+      padding: 32px 24px; margin: 20px; text-align: center;
+    }
+    .treasure-final.show { display: block; }
+    .treasure-final .icon { font-size: 4rem; margin-bottom: 16px; }
+    .treasure-final h2 { font-size: 1.3rem; color: var(--gold); margin-bottom: 12px; }
+    .treasure-final p { font-family: var(--font-main); font-style: italic; color: var(--white); line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">← <span>Kembali</span></a>
+  </nav>
+
+  <div class="hunt-hero">
+    <h1>Treasure Hunt</h1>
+    <p class="muted small">Ikuti petunjuknya untuk menemukan harta karun</p>
+    <div class="hunt-progress">
+      <div class="progress-dot active" id="dot1"></div>
+      <div class="progress-dot" id="dot2"></div>
+      <div class="progress-dot" id="dot3"></div>
+      <div class="progress-dot" id="dot4"></div>
+    </div>
+  </div>
+
+  <!-- Clue 1 -->
+  <div class="clue-card" id="clue1">
+    <div class="clue-icon">🗺️</div>
+    <p class="clue-number">Petunjuk 1 dari 3</p>
+    <p class="clue-text">
+      "Tempat dimana kita pertama kali jadi resmi.<br/>
+      Angka yang menandai hari pertama kita.<br/>
+      Dua digit bulan, dua digit tanggal."
+    </p>
+    <input type="text" class="answer-input" id="answer1" placeholder="Jawaban (contoh: 0314)" maxlength="4"/>
+    <button class="btn btn-gold" onclick="checkAnswer(1)">Submit</button>
+    <button class="hint-btn" onclick="showHint(1)">Butuh Hint?</button>
+    <p class="hint-text" id="hint1">💡 Anniversary kita bulan Maret tanggal berapa?</p>
+  </div>
+
+  <!-- Clue 2 -->
+  <div class="clue-card" id="clue2" style="display:none">
+    <div class="clue-icon">🔍</div>
+    <p class="clue-number">Petunjuk 2 dari 3</p>
+    <p class="clue-text">
+      "Jarak antara kita dalam kilometer.<br/>
+      Tiga digit angka yang memisahkan Gresik dan Jakarta.<br/>
+      Tapi ingat: jarak ga pernah ngurangin sayang kita."
+    </p>
+    <input type="text" class="answer-input" id="answer2" placeholder="Jawaban (contoh: 700)" maxlength="3"/>
+    <button class="btn btn-gold" onclick="checkAnswer(2)">Submit</button>
+    <button class="hint-btn" onclick="showHint(2)">Butuh Hint?</button>
+    <p class="hint-text" id="hint2">💡 Berapa kilometer jarak LDR kita? Sekitar 7xx km</p>
+  </div>
+
+  <!-- Clue 3 -->
+  <div class="clue-card" id="clue3" style="display:none">
+    <div class="clue-icon">🔐</div>
+    <p class="clue-number">Petunjuk 3 dari 3</p>
+    <p class="clue-text">
+      "Password yang kamu ketik di awal.<br/>
+      Hari lahir yang selalu aku ingat.<br/>
+      Delapan digit yang spesial."
+    </p>
+    <input type="text" class="answer-input" id="answer3" placeholder="Jawaban (8 digit)" maxlength="8"/>
+    <button class="btn btn-gold" onclick="checkAnswer(3)">Submit</button>
+    <button class="hint-btn" onclick="showHint(3)">Butuh Hint?</button>
+    <p class="hint-text" id="hint3">💡 Tanggal lahir kamu: 24 Agustus 1999 (DDMMYYYY)</p>
+  </div>
+
+  <!-- Final Treasure -->
+  <div class="treasure-final" id="finalTreasure">
+    <div class="icon">🎁</div>
+    <h2>Kamu Menemukannya!</h2>
+    <p>
+      Selamat! Harta karun yang sesungguhnya bukan emas atau permata.<br/><br/>
+      <strong style="color:var(--gold)">Harta karun itu adalah kita.</strong><br/><br/>
+      Semua kenangan yang kita buat, setiap tawa, setiap tangis, setiap momen yang kita lewati bersama — itulah harta yang paling berharga.<br/><br/>
+      Dan aku berharap kita terus mengumpulkan lebih banyak harta seperti ini di masa depan.<br/><br/>
+      Thank you for being my treasure. 🤍
+    </p>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    const answers = {
+      1: '0314', // 14 Maret
+      2: '700',  // ~700km
+      3: '24081999' // Birthday
+    };
+
+    let currentClue = 1;
+
+    function showHint(num) {
+      document.getElementById('hint' + num).classList.add('show');
+    }
+
+    function checkAnswer(num) {
+      const input = document.getElementById('answer' + num).value.trim();
+      const correct = answers[num];
+      
+      if (input === correct) {
+        // Benar!
+        showToast('Benar! Lanjut ke petunjuk berikutnya 🎉', 'success');
+        document.getElementById('dot' + (num + 1)).classList.add('active');
+        document.getElementById('clue' + num).style.display = 'none';
+        
+        if (num < 3) {
+          setTimeout(() => {
+            document.getElementById('clue' + (num + 1)).style.display = 'block';
+            document.getElementById('clue' + (num + 1)).scrollIntoView({ behavior: 'smooth' });
+          }, 500);
+        } else {
+          // Final treasure
+          setTimeout(() => {
+            document.getElementById('finalTreasure').classList.add('show');
+            document.getElementById('finalTreasure').scrollIntoView({ behavior: 'smooth' });
+          }, 500);
+        }
+        
+        currentClue++;
+      } else {
+        showToast('Belum tepat, coba lagi!', 'error');
+      }
+    }
+
+    function showToast(msg, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'show ' + (type || '');
+      setTimeout(() => toast.className = '', 3000);
+    }
+  </script>
+</body>
+</html>

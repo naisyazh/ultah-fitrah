@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mesin Gacha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .gacha-hero {
+      text-align: center; padding: 40px 24px 24px;
+      background: radial-gradient(ellipse at top, #1a0a1a 0%, var(--bg) 65%);
+    }
+    .gacha-machine {
+      width: 200px; height: 200px; margin: 24px auto;
+      background: var(--bg3); border: 2px solid var(--gold);
+      border-radius: 20px; display: flex; align-items: center;
+      justify-content: center; font-size: 4rem;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .gacha-machine:active { transform: scale(0.95); }
+    .gacha-machine.spinning { animation: spin 1s ease-in-out; }
+    @keyframes spin { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(-5deg)} 75%{transform:rotate(5deg)} }
+    
+    .gacha-result {
+      display: none; background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px; text-align: center;
+    }
+    .gacha-result.show { display: block; }
+    .result-icon { font-size: 3rem; margin-bottom: 12px; }
+    .result-title { font-size: 1.1rem; color: var(--gold); margin-bottom: 12px; }
+    .result-content { font-family: var(--font-main); font-style: italic; color: var(--white2); line-height: 1.6; }
+    .result-image { 
+      margin-top: 16px; border-radius: 12px; overflow: hidden; 
+      border: 1px solid var(--border); max-width: 100%;
+    }
+    .result-image img { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">← <span>Kembali</span></a>
+  </nav>
+
+  <div class="gacha-hero">
+    <h1>Mesin Gacha</h1>
+    <p class="muted small">Tekan mesinnya untuk dapat hadiah random</p>
+    
+    <div class="gacha-machine" id="gachaMachine" onclick="pullGacha()">
+      <span id="machineIcon">🎰</span>
+    </div>
+    
+    <button class="btn btn-gold" onclick="pullGacha()">Tarik Gacha!</button>
+  </div>
+
+  <div class="gacha-result" id="gachaResult">
+    <div class="result-icon" id="resultIcon"></div>
+    <h3 class="result-title" id="resultTitle"></h3>
+    <p class="result-content" id="resultContent"></p>
+    <div class="result-image" id="resultImage"></div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    const gachaItems = [
+      {
+        type: 'foto',
+        icon: '📸',
+        title: 'Kamu Dapat Foto!',
+        content: 'Ini salah satu momen kita yang terekam.',
+        image: '../assets/images/ketemu1.jpeg'
+      },
+      {
+        type: 'surat',
+        icon: '💌',
+        title: 'Kamu Dapat Surat Mini!',
+        content: 'Hei, aku cuma mau bilang: kamu itu special. Dan aku bersyukur punya kamu.'
+      },
+      {
+        type: 'foto',
+        icon: '📸',
+        title: 'Kamu Dapat Foto!',
+        content: 'Kenangan yang ga akan pernah aku lupain.',
+        image: '../assets/images/ketemu5.jpeg'
+      },
+      {
+        type: 'voucher',
+        icon: '🎟️',
+        title: 'Kamu Dapat Voucher!',
+        content: 'VOUCHER: Minta video call kapanpun kamu mau (expired: never)'
+      },
+      {
+        type: 'foto',
+        icon: '📸',
+        title: 'Kamu Dapat Foto!',
+        content: 'Momen yang bikin aku senyum sendiri kalau diinget.',
+        image: '../assets/images/ketemu10.jpeg'
+      },
+      {
+        type: 'pesan',
+        icon: '💬',
+        title: 'Kamu Dapat Pesan!',
+        content: 'Reminder: Kamu itu berharga. Kamu itu penting. Dan kamu ga sendirian.'
+      },
+      {
+        type: 'foto',
+        icon: '📸',
+        title: 'Kamu Dapat Foto!',
+        content: 'Lihat, kita pernah sebahagia ini.',
+        image: '../assets/images/ketemu15.jpeg'
+      },
+      {
+        type: 'voucher',
+        icon: '🎟️',
+        title: 'Kamu Dapat Voucher!',
+        content: 'VOUCHER: Request lagu untuk playlist kita (unlimited use)'
+      },
+      {
+        type: 'pesan',
+        icon: '💭',
+        title: 'Kamu Dapat Quote!',
+        content: '"Distance means so little when someone means so much." — Dan kamu means a lot buat aku.'
+      },
+      {
+        type: 'foto',
+        icon: '📸',
+        title: 'Kamu Dapat Foto!',
+        content: 'Salah satu foto favorit aku.',
+        image: '../assets/images/ketemu18.jpeg'
+      }
+    ];
+
+    function pullGacha() {
+      const machine = document.getElementById('gachaMachine');
+      const result = document.getElementById('gachaResult');
+      
+      // Animasi spinning
+      machine.classList.add('spinning');
+      result.classList.remove('show');
+      
+      setTimeout(() => {
+        machine.classList.remove('spinning');
+        
+        // Random item
+        const item = gachaItems[Math.floor(Math.random() * gachaItems.length)];
+        
+        document.getElementById('resultIcon').textContent = item.icon;
+        document.getElementById('resultTitle').textContent = item.title;
+        document.getElementById('resultContent').textContent = item.content;
+        
+        const imgContainer = document.getElementById('resultImage');
+        if (item.image) {
+          imgContainer.innerHTML = `<img src="${item.image}" alt="gacha result" onerror="this.parentElement.style.display='none'"/>`;
+          imgContainer.style.display = 'block';
+        } else {
+          imgContainer.style.display = 'none';
+        }
+        
+        result.classList.add('show');
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

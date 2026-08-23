@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency Kangen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    body { overflow-x: hidden; }
+    .emergency-hero {
+      text-align: center; padding: 40px 24px 24px;
+      background: radial-gradient(ellipse at top, #1a0000 0%, var(--bg) 65%);
+    }
+    .emergency-hero h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .emergency-btn {
+      display: block; margin: 24px auto;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, #3a0000, #1a0000);
+      border: 3px solid #e05c5c;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(224,92,92,0.4);
+      animation: pulse-red 2s infinite;
+      transition: transform 0.15s;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 4px;
+    }
+    .emergency-btn .icon {
+      font-size: 3rem;
+      color: #e05c5c;
+    }
+    .emergency-btn span.label { font-size: 0.65rem; color: #e05c5c; letter-spacing: 1px; text-transform: uppercase; }
+    .emergency-btn:active { transform: scale(0.94); }
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(224,92,92,0.5); }
+      70% { box-shadow: 0 0 0 20px rgba(224,92,92,0); }
+      100% { box-shadow: 0 0 0 0 rgba(224,92,92,0); }
+    }
+
+    #result { display: none; padding: 0 16px 24px; }
+    .result-photo {
+      width: 100%; aspect-ratio: 1/1; border-radius: 12px;
+      background: var(--bg3); border: 1px solid var(--border);
+      overflow: hidden; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .result-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .result-photo .placeholder {
+      font-size: 4rem;
+      color: var(--border);
+    }
+    .result-message {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 12px;
+    }
+    .result-message p { color: var(--white); font-style: italic; line-height: 1.7; font-size: 0.9rem; }
+    .result-song {
+      background: linear-gradient(135deg, #1a1200, #1a1a1a);
+      border: 1px solid var(--gold); border-radius: 12px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .result-song .song-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border-radius: 8px;
+      color: var(--gold);
+    }
+    .result-song .song-info { flex: 1; }
+    .result-song .song-title { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+    .result-song .song-artist { font-size: 0.78rem; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <div class="emergency-hero">
+    <h1>Emergency Kangen</h1>
+    <p class="muted small">Tekan tombolnya kalau lagi kangen banget.</p>
+
+    <button class="emergency-btn" id="emergencyBtn" onclick="triggerEmergency()">
+      <div class="icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <span class="label">TEKAN AKU</span>
+    </button>
+  </div>
+
+  <div id="result" class="container">
+    <div class="result-photo" id="resultPhoto">
+      <span class="placeholder">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </span>
+    </div>
+    <div class="result-message" id="resultMessage">
+      <p id="resultText"></p>
+    </div>
+    <div class="result-song" id="resultSong">
+      <div class="song-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 18V5l12-2v13M9 13l12-2M9 18c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-5c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/>
+        </svg>
+      </div>
+      <div class="song-info">
+        <p class="song-title" id="songTitle"></p>
+        <p class="song-artist" id="songArtist"></p>
+      </div>
+    </div>
+    <button class="btn btn-outline mt16" onclick="triggerEmergency()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      Minta Lagi
+    </button>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    const messages = [
+      "Hei... aku tau lagi kangen. Aku juga. Tapi kamu tau ga sih, jarak itu ga pernah ngurangin apa yang aku rasain buat kamu. Malah makin hari makin nambah. Sabar ya, kita bakal ketemu.",
+      "Kalau kamu lagi kangen berarti kamu lagi inget momen-momen kita. Dan itu bikin aku senyum sendirian di sini. Makasih udah selalu inget aku, Fitrah.",
+      "Eh, kamu tau ga? Setiap kamu kangen, aku ngerasain juga kok. Semacam sinyal antar jiwa gitu. Kerennya punya kita.",
+      "Jarak Gresik-Jakarta itu 700km lebih. Tapi rasa sayang aku ke kamu ga ada jarak-jaraknya. Semangat ya sayang.",
+      "Anggep aja lagi peluk. Pake imajinasi dikit. Aku disini. Ga kemana-mana.",
+    ];
+
+    const songs = [
+      { title: "Satu Dalam Hidupku", artist: "Armada" },
+      { title: "Cinta Luar Biasa", artist: "Andmesh" },
+      { title: "Takkan Terganti", artist: "Raisa" },
+      { title: "Jarak Dan Waktu", artist: "Nosstress" },
+      { title: "Rindu Setengah Mati", artist: "D'Masiv" },
+    ];
+
+    const photos = [
+      "../assets/images/ketemu.jpeg",
+      "../assets/images/ketemu1.jpeg",
+      "../assets/images/ketemu2.jpeg",
+    ];
+
+    function triggerEmergency() {
+      const btn = document.getElementById('emergencyBtn');
+      btn.style.animation = 'none';
+      btn.style.transform = 'scale(0.9)';
+      setTimeout(() => { btn.style.transform = ''; btn.style.animation = ''; }, 200);
+
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      const song = songs[Math.floor(Math.random() * songs.length)];
+      const photo = photos[Math.floor(Math.random() * photos.length)];
+
+      document.getElementById('resultText').textContent = msg;
+      document.getElementById('songTitle').textContent = song.title;
+      document.getElementById('songArtist').textContent = song.artist;
+
+      const photoEl = document.getElementById('resultPhoto');
+      photoEl.innerHTML = `<img src="${photo}" alt="foto kita" onerror="this.parentElement.innerHTML='<span class=\\'placeholder\\'><svg width=\\'64\\' height=\\'64\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\' ry=\\'2\\'></rect><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'></circle><polyline points=\\'21 15 16 10 5 21\\'></polyline></svg></span>'" />`;
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

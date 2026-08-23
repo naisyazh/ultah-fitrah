@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>100 Alasan Sayang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .alasan-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 32px 24px 80px; min-height: calc(100vh - 52px);
+    }
+    .alasan-counter {
+      font-size: 0.75rem; color: var(--gold); letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .alasan-card {
+      width: 100%; max-width: 340px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 24px;
+      text-align: center; min-height: 200px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      margin-bottom: 24px; position: relative;
+      transition: opacity 0.3s;
+    }
+    .alasan-card .num {
+      font-family: var(--font-main); font-size: 3rem; color: var(--border);
+      position: absolute; top: 12px; right: 20px; line-height: 1;
+    }
+    .alasan-card .text {
+      font-family: var(--font-main); font-style: italic;
+      font-size: 1rem; color: var(--white); line-height: 1.6;
+    }
+    .alasan-nav {
+      display: flex; gap: 12px; align-items: center;
+    }
+    .nav-btn {
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--white); padding: 10px 20px; border-radius: 8px;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+    .nav-btn.next { background: var(--gold); color: #0a0a0a; border-color: var(--gold); font-weight: 600; }
+    .progress-bar {
+      width: 100%; max-width: 340px; height: 3px;
+      background: var(--border); border-radius: 2px; margin-bottom: 24px;
+    }
+    .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.3s; }
+    .alasan-card.fade { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <div class="alasan-wrap">
+    <p class="alasan-counter" id="counter">1 / 100</p>
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:1%"></div></div>
+    <div class="alasan-card" id="card">
+      <span class="num" id="cardNum">01</span>
+      <p class="text" id="cardText"></p>
+    </div>
+    <div class="alasan-nav">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>Prev</button>
+      <button class="nav-btn next" id="nextBtn" onclick="navigate(1)">Next</button>
+    </div>
+    <p class="small muted" style="margin-top:16px;text-align:center" id="endMsg"></p>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    const alasan = [
+      { text: "Kamu selalu dengerin ceritaku, seberapapun panjangnya." },
+      { text: "Kamu selalu sabar, bahkan waktu aku lagi ga masuk akal." },
+      { text: "Kamu bisa bikin aku ketawa di momen paling random." },
+      { text: "Aku ngerasa aman waktu cerita apapun ke kamu." },
+      { text: "Kamu cerdas, dan itu bikin setiap obrolan kita jadi menarik." },
+      { text: "Cara kamu ngerespon chat aku selalu bikin aku senyum." },
+      { text: "Kamu selalu mau temenin aku ngobrol sampe malam." },
+      { text: "Kamu jujur, bahkan waktu kejujurannya berat buat didengar." },
+      { text: "Kamu bisa aku andalkan, itu langka." },
+      { text: "Cara kamu kangen aku itu tulus banget." },
+      { text: "Ada sesuatu yang tenang dari kamu yang bikin aku nyaman." },
+      { text: "Kamu selalu punya cara pandang yang beda dan segar." },
+      { text: "Kamu ga pernah nyerah duluan, itu menginspirasi aku." },
+      { text: "Selera musik kamu impresif dan aku suka ngobrolin itu." },
+      { text: "Kamu kuat, tapi kamu ga takut kelihatan rapuh sama aku." },
+      { text: "Cara kamu ngehandle masalah bikin aku kagum." },
+      { text: "Kamu punya banyak potensi yang mungkin kamu sendiri belum sadar." },
+      { text: "Kamu bisa bikin aku merasa diterima apa adanya." },
+      { text: "Ngobrol sama kamu berasa kayak ngopi di pagi yang sempurna." },
+      { text: "Kamu ngerti aku bahkan waktu aku ga bilang apa-apa." },
+      { text: "Kamu ga takut acknowledge perasaan kamu sendiri." },
+      { text: "Kamu kreatif dengan cara yang ga selalu terlihat tapi aku nyadar." },
+      { text: "Kamu selalu mau dengerin aku meski lagi ngantuk." },
+      { text: "Kamu penasaran sama dunia — dan itu bikin kamu menarik." },
+      { text: "Semangat kamu itu menular." },
+      { text: "Kamu bisa serius dan kocak di waktu yang tepat." },
+      { text: "Cara kamu ngerawat orang-orang yang kamu sayang itu indah." },
+      { text: "Kamu selalu bales pesan aku, se-sibuk apapun." },
+      { text: "Kamu inget detail-detail kecil yang aku ceritain." },
+      { text: "Suaramu itu menenangkan, aku suka denger kamu ngomong." },
+      { text: "Kamu bikin aku ngerasa rumah, padahal beda kota." },
+      { text: "Kamu appreciate hal-hal kecil." },
+      { text: "Kamu berani ambil keputusan susah demi hal yang kamu percaya." },
+      { text: "Kamu punya empati buat orang lain yang jarang aku lihat." },
+      { text: "Cara kamu lihat hal biasa jadi terasa spesial." },
+      { text: "Kamu mau coba hal baru bareng aku." },
+      { text: "Kamu bisa bikin hari yang biasa jadi memorable." },
+      { text: "Kamu terus tumbuh dan aku bangga ngeliat prosesnya." },
+      { text: "Kamu lebih berharga dari yang kamu sadari." },
+      { text: "Kamu fokus sama hal yang beneran penting." },
+      { text: "Kamu romantis dengan cara yang natural, bukan dibuat-buat." },
+      { text: "Aku percaya kamu sepenuhnya." },
+      { text: "Kamu tipe yang mikirin orang lain sebelum diri sendiri." },
+      { text: "Kamu bisa bikin aku lebih optimis soal hari depan." },
+      { text: "Kamu suka hal-hal yang punya makna, bukan sekadar trend." },
+      { text: "Cara kamu debat itu fair — ga pernah mau menang sendiri." },
+      { text: "Kamu ga perlu jadi sempurna buat bikin aku bahagia." },
+      { text: "Kamu berterima kasih untuk hal-hal kecil." },
+      { text: "Kamu punya jiwa yang genuinely baik." },
+      { text: "Karena kamu adalah kamu. Dan itu lebih dari cukup." },
+      { text: "Tawamu itu salah satu suara terbaik yang pernah aku dengar." },
+      { text: "Kamu bikin aku mau jadi versi terbaik dari diriku sendiri." },
+      { text: "Kamu lucu tanpa berusaha." },
+      { text: "Kamu ingat hal-hal yang penting buat aku." },
+      { text: "Cara kamu lihat masalah selalu dari banyak sisi." },
+      { text: "Kamu ga drama, dan itu sangat menenangkan." },
+      { text: "Kamu mau jalan bareng aku di proses ini, bukan cuma di hasilnya." },
+      { text: "Kamu percaya sama masa depan kita." },
+      { text: "Kamu tau kapan aku butuh dihibur dan kapan butuh diem bareng." },
+      { text: "Kamu bikin aku ngerasa gapapa jadi childish kadang-kadang." },
+      { text: "Cara kamu sayang itu tulus, ga pernah setengah-setengah." },
+      { text: "Kamu support aku tanpa harus selalu setuju sama aku." },
+      { text: "Kamu mau belajar dari kesalahan." },
+      { text: "Kamu ga pernah bikin aku ngerasa kecil." },
+      { text: "Kamu konsisten — hal yang paling langka." },
+      { text: "Kamu mau compromise tanpa kehilangan dirimu sendiri." },
+      { text: "Kamu punya mimpi, dan kamu serius mengejarnya." },
+      { text: "Kamu bisa bikin suasana lebih ringan di saat yang tepat." },
+      { text: "Kamu ga tipe yang nyimpan masalah — kamu mau ngobrol." },
+      { text: "Ketenangan kamu itu smacam menenangkan aku." },
+      { text: "Passion kamu itu menginspirasi tanpa terasa menggurui." },
+      { text: "Kamu selalu ada di waktu-waktu penting." },
+      { text: "Kamu appreciate waktu bersama, meski cuma lewat chat." },
+      { text: "Kamu tau kapan harus ngomong dan kapan harus dengerin." },
+      { text: "Kamu protektif tapi ga posesif. Itu balance yang sempurna." },
+      { text: "Kamu punya integritas yang aku kagumi." },
+      { text: "Kamu open-minded soal hal-hal baru." },
+      { text: "Kamu ga pernah bikin aku ngerasa salah karena jadi aku sendiri." },
+      { text: "Kamu genuine — yang kamu tampilkan itu kamu yang sebenarnya." },
+      { text: "Kita beda di banyak hal, tapi justru itu yang bikin menarik." },
+      { text: "Kamu bikin aku percaya sama cinta yang beneran." },
+      { text: "Kamu tau apa yang kamu mau dalam hidup." },
+      { text: "Cara kamu ngerawat diri sendiri itu contoh yang aku ikutin." },
+      { text: "Kamu bisa jadi teman sekaligus pasangan — itu jarang." },
+      { text: "Kamu ga takut bilang maaf duluan." },
+      { text: "Kamu sabar, bahkan di situasi yang bikin orang lain meledak." },
+      { text: "Kamu bawa kesenangan ke hal-hal yang biasanya membosankan." },
+      { text: "Aku excited sama masa depan kita." },
+      { text: "Kamu ngajarin aku arti dari sabar dan percaya." },
+      { text: "Suaramu waktu ketawa itu favorit aku." },
+      { text: "Kamu langka. Kamu berharga." },
+      { text: "Karena kamu yang pertama bikin aku ngerasa dicintai apa adanya." },
+      { text: "Kamu ga pernah bosen dengerin aku yang itu-itu aja." },
+      { text: "Kamu bikin aku mau usaha lebih keras, bukan karena terpaksa." },
+      { text: "LDR berat, tapi kamu bikin rasanya worth it." },
+      { text: "Kamu adalah alasan aku yakin bahwa hal baik itu ada." },
+      { text: "Karena dari semua orang di dunia, aku milih kamu. Dan aku ga akan nyesal." },
+    ];
+
+    let current = 0;
+
+    function updateCard(idx) {
+      const card = document.getElementById('card');
+      card.classList.add('fade');
+      setTimeout(() => {
+        const a = alasan[idx];
+        document.getElementById('cardNum').textContent = String(idx + 1).padStart(2, '0');
+        document.getElementById('cardText').textContent = a.text;
+        document.getElementById('counter').textContent = `${idx + 1} / ${alasan.length}`;
+        document.getElementById('progress').style.width = `${((idx + 1) / alasan.length) * 100}%`;
+        document.getElementById('prevBtn').disabled = idx === 0;
+        document.getElementById('nextBtn').disabled = idx === alasan.length - 1;
+        if (idx === alasan.length - 1) {
+          document.getElementById('endMsg').textContent = 'Itu semua alasannya. Dan masih banyak lagi yang ga cukup ditulis.';
+        } else {
+          document.getElementById('endMsg').textContent = '';
+        }
+        card.classList.remove('fade');
+      }, 150);
+    }
+
+    function navigate(dir) {
+      current = Math.max(0, Math.min(alasan.length - 1, current + dir));
+      updateCard(current);
+    }
+
+    updateCard(0);
+  </script>
+</body>
+</html>

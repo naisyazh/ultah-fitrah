@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Certificate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    body { background: #0d0c0b; overflow-x: hidden; }
+    
+    .cert-container {
+      padding: 40px 20px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cert-intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .cert-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .cert-intro p {
+      font-size: 0.9rem;
+      color: var(--white2);
+    }
+
+    /* Certificate Card */
+    .certificate {
+      background: linear-gradient(135deg, #f5f0eb 0%, #e8dfd5 100%);
+      border: 3px solid #d4a76a;
+      border-radius: 8px;
+      padding: 40px 30px;
+      margin-bottom: 30px;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Border ornamen */
+    .certificate::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212,167,106,0.4);
+      pointer-events: none;
+    }
+
+    /* Corner ornaments */
+    .cert-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border: 2px solid #d4a76a;
+    }
+    .cert-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .cert-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .cert-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .cert-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    .cert-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .cert-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1a1410;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .cert-subheader {
+      font-size: 0.85rem;
+      color: #5a4a3a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .cert-presented {
+      font-size: 0.9rem;
+      color: #3a2a1a;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #1a1410;
+      margin: 20px 0;
+      border-bottom: 2px solid #d4a76a;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+
+    .cert-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #2a1a0a;
+      margin: 30px auto;
+      max-width: 500px;
+    }
+
+    .cert-achievement {
+      margin: 25px 0;
+    }
+
+    .cert-achievement-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.95rem;
+      color: #3a2a1a;
+    }
+
+    .cert-achievement-item svg {
+      flex-shrink: 0;
+      color: #d4a76a;
+    }
+
+    .cert-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212,167,106,0.3);
+    }
+
+    .cert-signature {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .cert-sign-line {
+      text-align: center;
+    }
+
+    .cert-sign-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #1a1410;
+      margin-bottom: 4px;
+      border-top: 1px solid #3a2a1a;
+      padding-top: 8px;
+      min-width: 180px;
+    }
+
+    .cert-sign-title {
+      font-size: 0.75rem;
+      color: #5a4a3a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cert-date {
+      font-size: 0.85rem;
+      color: #3a2a1a;
+      margin-top: 20px;
+    }
+
+    .cert-seal {
+      position: absolute;
+      bottom: 30px;
+      right: 40px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #d4a76a;
+      background: radial-gradient(circle, #f5f0eb 0%, #d4a76a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #1a1410;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      padding: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Navigation */
+    .cert-nav {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .cert-nav button {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cert-nav button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .cert-nav button.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1a1410;
+      font-weight: 600;
+    }
+
+    .certificate.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Kembali</span>
+    </a>
+  </nav>
+
+  <div class="cert-container">
+    <div class="cert-intro">
+      <h2>Certificate Collection</h2>
+      <p>Penghargaan spesial untukmu</p>
+    </div>
+
+    <!-- CERTIFICATE 1: Appreciation -->
+    <div class="certificate" id="cert1">
+      <div class="cert-corner tl"></div>
+      <div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div>
+      <div class="cert-corner br"></div>
+
+      <div class="cert-content">
+        <h1 class="cert-header">Certificate</h1>
+        <p class="cert-subheader">of Appreciation</p>
+
+        <p class="cert-presented">This certificate is proudly presented to</p>
+        
+        <div class="cert-name">Fitrah</div>
+
+        <div class="cert-body" style="max-width: 600px; text-align: left;">
+          <p>Sebagai bentuk apresiasi untuk seseorang yang telah menjadi bagian begitu berarti dalam hidupku.</p>
+          
+          <p>Terima kasih karena sudah hadir, bertahan, dan selalu berusaha menjadi seseorang yang baik untukku. Terima kasih untuk setiap waktu yang kamu luangkan, setiap perhatian kecil yang mungkin terlihat sederhana, tapi selalu berhasil membuatku merasa disayangi.</p>
+          
+          <p>Aku mungkin nggak selalu bisa mengungkapkan semuanya dengan kata-kata, tapi aku benar-benar menghargai setiap usaha yang kamu lakukan untuk hubungan kita. Dari hal-hal kecil sampai momen yang paling berkesan, semuanya punya tempat tersendiri di ingatanku.</p>
+          
+          <p>Bersamamu, aku belajar bahwa hubungan bukan tentang selalu memiliki hari yang sempurna, tapi tentang dua orang yang tetap memilih untuk saling memahami, memperbaiki, dan bertahan ketika keadaan nggak selalu mudah.</p>
+          
+          <p style="font-style: italic; margin-top: 20px;">So, this certificate is not only for being my boyfriend, but for being someone I'm genuinely grateful to have in my life.</p>
+          
+          <p>Semoga kita bisa terus menciptakan banyak cerita, melewati banyak hal bersama, dan tetap menjadi dua orang yang saling memilih, lagi dan lagi.</p>
+          
+          <p style="font-weight: 600; margin-top: 20px;">Thank you for being you, and thank you for being mine.</p>
+        </div>
+
+        <div class="cert-footer">
+          <p class="cert-date">With all my love<br/>2 Juni 2026</p>
+          <div class="cert-signature">
+            <div class="cert-sign-line">
+              <div class="cert-sign-name">Naisya</div>
+              <div class="cert-sign-title">Yours, always</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-seal">WITH LOVE</div>
+    </div>
+
+    <!-- CERTIFICATE 2: Achievement -->
+    <div class="certificate hidden" id="cert2">
+      <div class="cert-corner tl"></div>
+      <div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div>
+      <div class="cert-corner br"></div>
+
+      <div class="cert-content">
+        <h1 class="cert-header">Certificate</h1>
+        <p class="cert-subheader">of Achievement</p>
+
+        <p class="cert-presented">This certificate is awarded to</p>
+        
+        <div class="cert-name">Fitrah</div>
+
+        <div class="cert-body">
+          <p style="margin-bottom:20px">For successfully completing the mission of:</p>
+          
+          <div class="cert-achievement">
+            <div class="cert-achievement-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Being My Favorite Person</span>
+            </div>
+            <div class="cert-achievement-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Making Me Smile Every Day</span>
+            </div>
+            <div class="cert-achievement-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Putting Up With My Mood Swings</span>
+            </div>
+            <div class="cert-achievement-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Loving Me Despite Everything</span>
+            </div>
+          </div>
+
+          <p style="margin-top:25px;font-weight:600;color:#1a1410">Achievement Unlocked: My Boyfriend</p>
+        </div>
+
+        <div class="cert-footer">
+          <p class="cert-date">2 Juni 2026</p>
+          <div class="cert-signature">
+            <div class="cert-sign-line">
+              <div class="cert-sign-name">Naisya</div>
+              <div class="cert-sign-title">Your Girlfriend</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-seal">OFFICIAL SEAL</div>
+    </div>
+
+    <!-- CERTIFICATE 3: Love -->
+    <div class="certificate hidden" id="cert3">
+      <div class="cert-corner tl"></div>
+      <div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div>
+      <div class="cert-corner br"></div>
+
+      <div class="cert-content">
+        <h1 class="cert-header">Certificate</h1>
+        <p class="cert-subheader">of Love</p>
+
+        <p class="cert-presented">Presented to</p>
+        
+        <div class="cert-name">Fitrah</div>
+
+        <div class="cert-body">
+          <p>For being my favorite person, my safest place, and one of the best parts of my life.</p>
+          <p style="margin-top:20px;font-style:italic">With love, always.</p>
+        </div>
+
+        <div class="cert-footer">
+          <p class="cert-date">2 Juni 2026</p>
+          <div class="cert-signature">
+            <div class="cert-sign-line">
+              <div class="cert-sign-name">Naisya Gina Azzahra</div>
+              <div class="cert-sign-title">Forever Yours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-seal">WITH LOVE</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="cert-nav">
+      <button class="active" onclick="showCert(1)">Appreciation</button>
+      <button onclick="showCert(2)">Achievement</button>
+      <button onclick="showCert(3)">Love</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+  <script>
+    function showCert(num) {
+      // Hide all
+      document.querySelectorAll('.certificate').forEach(c => c.classList.add('hidden'));
+      // Show selected
+      document.getElementById(`cert${num}`).classList.remove('hidden');
+      // Update button active state
+      document.querySelectorAll('.cert-nav button').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === num - 1);
+      });
+      // Scroll to top
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  </script>
+</body>
+</html>

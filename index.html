@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Fitrah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { overflow: hidden; }
+
+    /* ══════════════════════════════
+       LOCK SCREEN — Romantic vibe
+    ══════════════════════════════ */
+    #lock-screen {
+      position: fixed; inset: 0; z-index: 1000;
+      background: radial-gradient(ellipse at center, #1a0f0a 0%, #0a0505 70%, #000 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 24px;
+      transition: opacity 0.8s ease;
+    }
+    #lock-screen.fade-out { opacity: 0; pointer-events: none; }
+
+    .lock-icon { 
+      font-size: 2.8rem; margin-bottom: 16px; 
+      filter: drop-shadow(0 0 12px rgba(201,168,76,0.4));
+      color: var(--gold);
+    }
+    #lock-screen h2 {
+      font-family: var(--font-main); font-size: 1.4rem;
+      text-align: center; margin-bottom: 8px;
+      background: linear-gradient(135deg, #f5e6d3 0%, #c9a84c 50%, #f5e6d3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lock-sub {
+      font-size: 0.85rem; color: rgba(245,230,211,0.7);
+      text-align: center; margin-bottom: 28px;
+      font-family: var(--font-main); font-style: italic;
+    }
+
+    /* Input password — tersembunyi */
+    .input-wrap {
+      position: relative; width: 100%; max-width: 280px; margin-bottom: 12px;
+    }
+    #lock-input {
+      width: 100%;
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--white); padding: 14px 44px 14px 16px;
+      border-radius: 8px; font-size: 1rem; text-align: center;
+      outline: none; letter-spacing: 6px;
+      -webkit-text-security: disc;
+      transition: border-color 0.2s;
+    }
+    #lock-input:focus { border-color: var(--gold); }
+    /* toggle show/hide */
+    .eye-btn {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--white2); font-size: 1rem; padding: 4px;
+      line-height: 1;
+    }
+    #lock-error { color: #e05c5c; font-size: 0.75rem; text-align: center; min-height: 18px; margin-bottom: 4px; }
+
+    /* ══════════════════════════════
+       CAKE SCREEN — Romantic atmosphere
+    ══════════════════════════════ */
+    #cake-screen {
+      position: fixed; inset: 0; z-index: 900;
+      background: radial-gradient(ellipse at center, #1a0f0a 0%, #0a0505 60%, #000 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #cake-screen.active { display: flex; }
+    #cake-screen.fade-out { opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+
+    /* Partikel cahaya bergerak */
+    .light-particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: rgba(255,220,150,0.6);
+      border-radius: 50%;
+      box-shadow: 0 0 4px rgba(255,220,150,0.8);
+      animation: float linear infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Wrapper kue — mulai di BAWAH layar */
+    #cake-wrap {
+      position: relative; text-align: center;
+      cursor: pointer;
+      transform: translateY(110vh);  /* mulai dari bawah */
+      opacity: 0;
+      /* animasi naik ke tengah */
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity   0.6s ease;
+    }
+    #cake-wrap.rise {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* SVG ukuran lebih besar di layar kue */
+    #cake-wrap .cake-svg {
+      width: min(72vw, 280px);
+      height: auto;
+      display: block; margin: 0 auto;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.8));
+    }
+
+    /* Glow di sekeliling api */
+    #cake-glow {
+      position: absolute;
+      top: -30px; left: 50%;
+      transform: translateX(-50%);
+      width: 180px; height: 180px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,180,40,0.5) 0%, rgba(255,140,40,0.2) 40%, transparent 70%);
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    #cake-glow.on {
+      opacity: 1;
+      animation: glowPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      from { transform: translateX(-50%) scale(0.85); opacity: 0.7; }
+      to   { transform: translateX(-50%) scale(1.25); opacity: 1; }
+    }
+
+    /* Lilin: api tersembunyi by default */
+    #flame-group {
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transition: opacity 0.4s ease;
+    }
+    #flame-group.lit {
+      opacity: 1;
+      animation: flicker 0.15s ease-in-out infinite alternate;
+    }
+    @keyframes flicker {
+      0%   { transform: scaleX(1)    scaleY(1)    rotate(-2deg); }
+      30%  { transform: scaleX(0.88) scaleY(1.1)  rotate(1.5deg); }
+      65%  { transform: scaleX(1.1)  scaleY(0.93) rotate(-1deg); }
+      100% { transform: scaleX(0.94) scaleY(1.07) rotate(2.5deg); }
+    }
+
+    /* Teks "tekan" — berkedip lembut */
+    #tap-hint {
+      margin-top: 32px;
+      font-family: var(--font-main);
+      font-size: 0.85rem; letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(245,230,211,0.85);
+      opacity: 0; transition: opacity 0.7s;
+      animation: none;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(201,168,76,0.3);
+    }
+    #tap-hint.show {
+      opacity: 1;
+      animation: gentleBlink 2s ease-in-out infinite;
+    }
+    @keyframes gentleBlink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    /* Teks setelah nyala */
+    #lit-msg {
+      margin-top: 20px;
+      font-family: var(--font-main); font-style: italic;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #f5e6d3 0%, #c9a84c 50%, #f5e6d3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0; transition: opacity 0.8s;
+      text-align: center;
+    }
+    #lit-msg.show { opacity: 1; }
+
+    /* Progress bar bawah 6 detik */
+    #flame-bar {
+      position: fixed; bottom: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #c9a84c, #e8c96a, #f5d87a);
+      z-index: 999;
+      box-shadow: 0 0 8px rgba(201,168,76,0.6);
+    }
+    #flame-bar.go {
+      width: 100%;
+      transition: width 6s linear;
+    }
+
+    /* ══════════════════════════════
+       SERPIHAN KACA BESAR MEMBENTUK 1 HATI UTUH
+    ══════════════════════════════ */
+    #glass-love-container {
+      position: fixed; inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 901;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+    #glass-love-container.active { display: flex; }
+
+    #heart-shape {
+      position: relative;
+      width: 400px; height: 400px;
+    }
+
+    /* Serpihan besar (puzzle pieces) */
+    .glass-piece {
+      position: absolute;
+      background: radial-gradient(ellipse at 30% 30%, rgba(255,182,193,1), rgba(255,105,180,0.95));
+      box-shadow: 0 0 20px rgba(255,105,180,0.8), inset 0 0 10px rgba(255,255,255,0.5);
+      opacity: 0;
+      animation: pieceGather 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      border-radius: 5px;
+    }
+    @keyframes pieceGather {
+      0% {
+        opacity: 0;
+        transform: translate(var(--startX), var(--startY)) rotate(var(--startRot)) scale(0.5);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Glow di sekitar hati setelah terbentuk */
+    #heart-glow {
+      position: absolute;
+      inset: -80px;
+      background: radial-gradient(circle, rgba(255,105,180,0.6) 0%, rgba(255,182,193,0.3) 40%, transparent 60%);
+      border-radius: 50%;
+      opacity: 0;
+      animation: heartGlowPulse 2.5s 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes heartGlowPulse {
+      0% { opacity: 0.7; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ══════════════════════════════
+       MAIN / DASHBOARD
+    ══════════════════════════════ */
+    #main { display: none; overflow-y: auto; height: 100vh; }
+
+    .hero {
+      text-align: center; padding: 40px 20px 28px;
+      background: radial-gradient(ellipse at top, #1a1200 0%, var(--bg) 70%);
+    }
+    .hero-date { font-size: 0.7rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .hero h1 { font-size: 1.5rem; line-height: 1.4; margin-bottom: 8px; }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-sub { font-size: 0.82rem; color: var(--white2); margin-bottom: 16px; line-height: 1.5; }
+    .hero-from { font-size: 0.78rem; color: var(--white2); font-style: italic; }
+    .hero-from span { color: var(--gold); }
+    
+    /* Timer */
+    .hero-timer {
+      margin-top: 28px;
+      padding: 18px 16px;
+      background: rgba(26, 24, 22, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .timer-label {
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .timer-display {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .timer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .timer-value {
+      font-family: var(--font-main);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .timer-text {
+      font-size: 0.65rem;
+      color: var(--white2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .timer-note {
+      font-size: 0.68rem;
+      color: var(--white2);
+      font-style: italic;
+    }
+    
+    .pulse-heart { font-size: 1.8rem; display: block; margin-bottom: 14px; animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 56%{transform:scale(1)}
+    }
+
+    .menu-section { padding: 20px 16px 0; }
+    .menu-section h3 { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .menu-item {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 12px;
+      text-align: center; cursor: pointer;
+      transition: all 0.2s; display: block;
+    }
+    .menu-item:active { border-color: var(--gold); transform: scale(0.97); }
+    .menu-item .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; color: var(--gold); }
+    .menu-item .label { font-size: 0.75rem; color: var(--white2); line-height: 1.35; }
+    .menu-item.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #1a1200, #1a1a1a);
+      border-color: var(--gold);
+      padding: 20px 12px;
+    }
+    .menu-item.featured .icon { font-size: 1.8rem; }
+    .menu-item.featured .label { color: var(--gold2); font-weight: 600; font-size: 0.8rem; }
+    .bottom-pad { height: 40px; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+
+  <!-- ══ LOCK SCREEN ══ -->
+  <div id="lock-screen">
+    <svg class="lock-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    <h2>Halaman Ini Khusus Untukmu</h2>
+    <p class="lock-sub">Masukkan tanggal lahirmu<br/>(format: DDMMYYYY)</p>
+
+    <div class="input-wrap">
+      <input
+        type="password"
+        id="lock-input"
+        inputmode="numeric"
+        placeholder="••••••••"
+        maxlength="8"
+        autocomplete="off"
+      />
+      <button class="eye-btn" id="eye-btn" onclick="toggleEye()" title="Lihat/sembunyikan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <p id="lock-error"></p>
+    <button class="btn btn-gold" style="max-width:280px" onclick="checkLock()">Buka</button>
+  </div>
+
+  <!-- ══ CAKE INTRO SCREEN ══ -->
+  <div id="cake-screen">
+    <div id="cake-glow"></div>
+
+    <div id="cake-wrap" onclick="lightCandle()">
+      <!-- SVG KUE -->
+      <svg class="cake-svg" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a2810"/>
+            <stop offset="100%" stop-color="#1a0d05"/>
+          </linearGradient>
+          <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a3218"/>
+            <stop offset="100%" stop-color="#2a1205"/>
+          </linearGradient>
+          <radialGradient id="plateGrad" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#2a2a2a"/>
+            <stop offset="100%" stop-color="#111"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Piring -->
+        <ellipse cx="90" cy="180" rx="80" ry="11" fill="url(#plateGrad)" stroke="#333" stroke-width="1"/>
+        <ellipse cx="90" cy="179" rx="74" ry="7" fill="none" stroke="#444" stroke-width="0.5"/>
+
+        <!-- Layer bawah kue -->
+        <rect x="18" y="128" width="144" height="52" rx="9" fill="url(#cg1)"/>
+        <!-- Frosting bawah gelombang -->
+        <path d="M18,133 Q30,118 46,133 Q62,118 78,133 Q94,118 110,133 Q126,118 142,133 Q158,118 162,133 L162,128 Q144,113 126,128 Q110,113 94,128 Q78,113 62,128 Q46,113 30,128 Z" fill="#f8ede0"/>
+        <!-- Stripe frosting -->
+        <rect x="18" y="133" width="144" height="6" rx="2" fill="#fffaf4" opacity="0.35"/>
+
+        <!-- Dekorasi bawah -->
+        <circle cx="44"  cy="152" r="3.5" fill="#c9a84c" opacity="0.9"/>
+        <circle cx="68"  cy="145" r="2.5" fill="#e8c96a" opacity="0.8"/>
+        <circle cx="90"  cy="154" r="3"   fill="#c9a84c" opacity="0.85"/>
+        <circle cx="112" cy="144" r="2.5" fill="#e8c96a" opacity="0.8"/>
+        <circle cx="136" cy="152" r="3"   fill="#c9a84c" opacity="0.9"/>
+
+        <!-- Layer atas kue -->
+        <rect x="35" y="87" width="110" height="44" rx="8" fill="url(#cg2)"/>
+        <!-- Frosting atas gelombang -->
+        <path d="M35,92 Q48,77 62,92 Q76,77 90,92 Q104,77 118,92 Q132,77 145,92 L145,87 Q132,72 118,87 Q104,72 90,87 Q76,72 62,87 Q48,72 35,87 Z" fill="#fdf6ee"/>
+        <rect x="35" y="92" width="110" height="6" rx="2" fill="#fffaf4" opacity="0.4"/>
+
+        <!-- Dekorasi atas -->
+        <circle cx="57"  cy="108" r="3"   fill="#c9a84c" opacity="0.85"/>
+        <circle cx="78"  cy="115" r="2"   fill="#e8c96a" opacity="0.7"/>
+        <circle cx="102" cy="107" r="3"   fill="#c9a84c" opacity="0.85"/>
+        <circle cx="123" cy="115" r="2"   fill="#e8c96a" opacity="0.7"/>
+
+        <!-- Lilin batang -->
+        <rect x="82" y="56" width="16" height="36" rx="4" fill="#e8c96a"/>
+        <rect x="83.5" y="57" width="4.5"  height="34" rx="2" fill="#f5d87a" opacity="0.5"/>
+        <!-- SUMBU HITAM yang jelas terlihat -->
+        <line x1="90" y1="58" x2="90" y2="48" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="90" y1="57" x2="90" y2="49" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- API (hidden by default) -->
+        <g id="flame-group">
+          <!-- Outer flame -->
+          <path d="M90,56 C83,50 81,40 85,32 C87,27 90,23 90,23 C90,23 93,27 95,32 C99,40 97,50 90,56Z" fill="#ffb347"/>
+          <!-- Mid flame -->
+          <path d="M90,54 C86,49 85,42 87,36 C88,33 90,30 90,30 C90,30 92,33 93,36 C95,42 94,49 90,54Z" fill="#ffda6a"/>
+          <!-- Inner core -->
+          <ellipse cx="90" cy="42" rx="3.5" ry="7" fill="#fffde0"/>
+          <!-- Hot tip -->
+          <ellipse cx="90" cy="28" rx="2"   ry="4" fill="#ffffff" opacity="0.9"/>
+        </g>
+      </svg>
+
+      <p id="tap-hint">tekan</p>
+      <p id="lit-msg">Selamat ulang tahun, Fitrah</p>
+    </div>
+
+    <div id="flame-bar"></div>
+  </div>
+
+  <!-- ══ GLASS HEART ANIMATION ══ -->
+  <div id="glass-love-container">
+    <div id="heart-shape">
+      <div id="heart-glow"></div>
+      <!-- Serpihan akan di-spawn via JS -->
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div id="main">
+    <div class="hero">
+      <svg class="pulse-heart" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      <p class="hero-date">24 Agustus 2026</p>
+      <h1>Selamat Ulang Tahun,<br/><em>Fitrah.</em></h1>
+      <p class="hero-sub">Semoga yang ke-27 ini jadi tahun<br/>yang paling indah buat kamu.</p>
+      <p class="hero-from">— dengan cinta dari <span>Naisya Gina Azzahra</span></p>
+      
+      <div class="hero-timer" id="heroTimer">
+        <p class="timer-label">Website ini aktif selama</p>
+        <div class="timer-display">
+          <div class="timer-unit">
+            <span class="timer-value" id="timerDays">0</span>
+            <span class="timer-text">hari</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-value" id="timerHours">0</span>
+            <span class="timer-text">jam</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-value" id="timerMins">0</span>
+            <span class="timer-text">menit</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-value" id="timerSecs">0</span>
+            <span class="timer-text">detik</span>
+          </div>
+        </div>
+        <p class="timer-note">Sejak 28 Desember 2025</p>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <h3>Pilih Sesuatu</h3>
+      <div class="menu-grid">
+        <a href="pages/emergency.html" class="menu-item featured">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4m0 4h.01"/>
+          </svg>
+          <span class="label">Emergency Kangen Button</span>
+        </a>
+        <a href="pages/surat.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span class="label">Surat Buat Kamu</span>
+        </a>
+        <a href="pages/alasan.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+            <circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+            <circle cx="19" cy="5" r="1"/><circle cx="5" cy="5" r="1"/>
+            <circle cx="19" cy="19" r="1"/><circle cx="5" cy="19" r="1"/>
+          </svg>
+          <span class="label">100 Alasan Sayang</span>
+        </a>
+        <a href="pages/galeri.html" class="menu-item featured">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="2" y1="7" x2="7" y2="7"/>
+            <line x1="2" y1="17" x2="7" y2="17"/>
+            <line x1="17" y1="17" x2="22" y2="17"/>
+            <line x1="17" y1="7" x2="22" y2="7"/>
+          </svg>
+          <span class="label">Galeri Kita</span>
+        </a>
+        <a href="pages/voucher.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="10" rx="2"/>
+            <path d="M2 12h20M7 7v10m10-10v10"/>
+          </svg>
+          <span class="label">Voucher Couple</span>
+        </a>
+        <a href="pages/mood-jar.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+          <span class="label">Jar of Mood</span>
+        </a>
+        <a href="pages/countdown.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span class="label">Countdown</span>
+        </a>
+        <a href="pages/sertifikat.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="7"/>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+          </svg>
+          <span class="label">Sertifikat Lucu</span>
+        </a>
+        <a href="pages/treasure-hunt.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="8" width="18" height="12" rx="2"/>
+            <path d="M12 8V5a2 2 0 0 1 2-2c1.1 0 2 .9 2 2v3"/>
+          </svg>
+          <span class="label">Treasure Hunt</span>
+        </a>
+        <a href="pages/future-letter.html" class="menu-item">
+          <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="label">Future Letter</span>
+        </a>
+      </div>
+    </div>
+    <div class="bottom-pad"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    /* ── Stars ── */
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2 + 1;
+      s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+      starsEl.appendChild(s);
+    }
+
+    /* ── Eye toggle ── */
+    let eyeOpen = false;
+    function toggleEye() {
+      eyeOpen = !eyeOpen;
+      const inp = document.getElementById('lock-input');
+      inp.style.webkitTextSecurity = eyeOpen ? 'none' : 'disc';
+      const btn = document.getElementById('eye-btn');
+      btn.innerHTML = eyeOpen 
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    /* ── Check password ── */
+    function checkLock() {
+      const val = document.getElementById('lock-input').value.trim();
+      const err = document.getElementById('lock-error');
+      if (val === '24081999') {
+        err.textContent = '';
+        // Simpan status login di sessionStorage
+        sessionStorage.setItem('unlocked', 'true');
+        // Fade out lock screen
+        document.getElementById('lock-screen').classList.add('fade-out');
+        // Tampilkan cake screen setelah transisi selesai
+        setTimeout(showCakeScreen, 650);
+      } else {
+        err.textContent = 'Bukan tanggal lahirmu nih... 🤔';
+        document.getElementById('lock-input').value = '';
+      }
+    }
+
+    document.getElementById('lock-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkLock();
+    });
+
+    /* ── Tampilkan cake screen ── */
+    function showCakeScreen() {
+      const cs = document.getElementById('cake-screen');
+      cs.classList.add('active');
+      
+      // Spawn light particles
+      spawnLightParticles();
+      
+      // Setelah sedikit delay, animasi kue naik
+      setTimeout(() => {
+        document.getElementById('cake-wrap').classList.add('rise');
+      }, 100);
+      // Tulisan "tekan" muncul setelah kue selesai naik (1.4s)
+      setTimeout(() => {
+        document.getElementById('tap-hint').classList.add('show');
+      }, 1700);
+    }
+
+    /* ── Spawn light particles ── */
+    function spawnLightParticles() {
+      const container = document.getElementById('cake-screen');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'light-particle';
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${8 + Math.random() * 6}s`;
+        p.style.animationDelay = `${Math.random() * 3}s`;
+        container.appendChild(p);
+      }
+    }
+
+    /* ── Nyalakan lilin ── */
+    let candleLit = false;
+    function lightCandle() {
+      if (candleLit) return;
+      candleLit = true;
+
+      // Sembunyikan "tekan", nyalakan api & glow
+      document.getElementById('tap-hint').style.animation = 'none';
+      document.getElementById('tap-hint').style.opacity   = '0';
+      document.getElementById('flame-group').classList.add('lit');
+      document.getElementById('cake-glow').classList.add('on');
+
+      // Munculkan pesan
+      setTimeout(() => {
+        document.getElementById('lit-msg').classList.add('show');
+      }, 400);
+
+      // SERPIHAN KACA MEMBENTUK HATI setelah 1 detik
+      setTimeout(() => {
+        // Sembunyikan kue & pesan dulu
+        document.getElementById('cake-wrap').style.transition = 'opacity 0.6s ease';
+        document.getElementById('cake-wrap').style.opacity = '0';
+        document.getElementById('lit-msg').style.opacity = '0';
+        
+        // Spawn serpihan membentuk hati
+        setTimeout(() => {
+          spawnGlassLove();
+        }, 700);
+      }, 1000);
+
+      // Progress bar 6 detik (mulai dari awal lilin nyala)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById('flame-bar').classList.add('go');
+        });
+      });
+
+      // Masuk dashboard setelah 6 detik (hati sudah terbentuk & bertahan)
+      setTimeout(() => {
+        document.getElementById('cake-screen').classList.add('fade-out');
+        document.getElementById('glass-love-container').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('cake-screen').style.display = 'none';
+          document.getElementById('glass-love-container').style.display = 'none';
+          document.getElementById('main').style.display = 'block';
+          document.body.style.overflow = '';
+        }, 1000);
+      }, 6000);
+    }
+
+    /* ── Spawn large glass pieces forming 1 BIG HEART ── */
+    function spawnGlassLove() {
+      const container = document.getElementById('heart-shape');
+      document.getElementById('glass-love-container').classList.add('active');
+      
+      // SVG path hati besar — kita pecah jadi beberapa piece besar
+      // Seperti puzzle yang menyatu
+      const pieces = [
+        // Piece 1 - Bulatan kiri atas
+        { path: 'M100,80 Q60,40 80,20 Q100,0 120,20 Q130,30 130,50 Q130,70 100,80 Z', delay: 0 },
+        // Piece 2 - Bulatan kanan atas  
+        { path: 'M200,80 Q170,70 170,50 Q170,30 180,20 Q200,0 220,20 Q240,40 200,80 Z', delay: 0.1 },
+        // Piece 3 - Tengah atas
+        { path: 'M100,80 L130,80 Q150,90 170,80 L200,80 Q215,100 200,120 L150,170 L100,120 Q85,100 100,80 Z', delay: 0.2 },
+        // Piece 4 - Kiri bawah
+        { path: 'M100,120 L125,145 L150,170 L150,220 L110,180 Q85,155 100,120 Z', delay: 0.3 },
+        // Piece 5 - Kanan bawah
+        { path: 'M200,120 L175,145 L150,170 L150,220 L190,180 Q215,155 200,120 Z', delay: 0.4 },
+        // Piece 6 - Ujung bawah (puncak hati)
+        { path: 'M150,170 L125,195 L150,250 L175,195 Z', delay: 0.5 },
+      ];
+      
+      pieces.forEach((piece, idx) => {
+        const div = document.createElement('div');
+        div.className = 'glass-piece';
+        
+        // Buat SVG untuk setiap piece
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '400');
+        svg.setAttribute('height', '400');
+        svg.style.position = 'absolute';
+        svg.style.top = '0';
+        svg.style.left = '0';
+        
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', piece.path);
+        path.setAttribute('fill', 'url(#pinkGrad)');
+        path.setAttribute('stroke', 'rgba(255,255,255,0.3)');
+        path.setAttribute('stroke-width', '1');
+        
+        // Gradient untuk piece
+        const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        const grad = document.createElementNS('http://www.w3.org/2000/svg', 'radialGradient');
+        grad.setAttribute('id', 'pinkGrad');
+        grad.innerHTML = `
+          <stop offset="0%" stop-color="rgba(255,182,193,1)" />
+          <stop offset="100%" stop-color="rgba(255,105,180,0.95)" />
+        `;
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+        svg.appendChild(path);
+        div.appendChild(svg);
+        
+        // Posisi awal random dari berbagai arah
+        const angle = (idx * 60 + Math.random() * 30) * Math.PI / 180;
+        const distance = 500 + Math.random() * 300;
+        const startX = Math.cos(angle) * distance;
+        const startY = Math.sin(angle) * distance;
+        const startRot = (Math.random() - 0.5) * 180;
+        
+        div.style.setProperty('--startX', `${startX}px`);
+        div.style.setProperty('--startY', `${startY}px`);
+        div.style.setProperty('--startRot', `${startRot}deg`);
+        div.style.animationDelay = `${piece.delay}s`;
+        
+        container.appendChild(div);
+      });
+    }
+
+    /* ── Timer - waktu efektif sejak 28 Desember 2025 ── */
+    function updateTimer() {
+      const startDate = new Date('2025-12-28T00:00:00');
+      const now = new Date();
+      const diff = now - startDate;
+      
+      if (diff > 0) {
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        
+        document.getElementById('timerDays').textContent = days;
+        document.getElementById('timerHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('timerMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('timerSecs').textContent = String(secs).padStart(2, '0');
+      }
+    }
+    
+    // Update timer setiap detik
+    setInterval(updateTimer, 1000);
+    updateTimer(); // Jalankan sekali saat load
+
+    /* ── Auto skip lock screen jika sudah pernah login ── */
+    window.addEventListener('DOMContentLoaded', () => {
+      const unlocked = sessionStorage.getItem('unlocked');
+      if (unlocked === 'true') {
+        // Skip lock & cake screen, langsung ke dashboard
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('cake-screen').style.display = 'none';
+        document.getElementById('main').style.display = 'block';
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* ── Auto routing saat kembali ke halaman ── */
+    // TIDAK ADA AUTO-SKIP, selalu mulai dari lock screen
+  </script>
+</body>
+</html>

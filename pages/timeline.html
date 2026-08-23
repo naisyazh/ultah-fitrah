@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perjalanan Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .timeline-hero {
+      text-align: center; padding: 40px 24px 32px;
+      background: radial-gradient(ellipse at top, #1a1200 0%, var(--bg) 65%);
+    }
+    .timeline-hero h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .timeline-hero .subtitle { font-size: 0.85rem; color: var(--white2); font-style: italic; }
+
+    .timeline-container { padding: 0 20px 60px; position: relative; }
+    
+    /* Garis timeline vertikal */
+    .timeline-line {
+      position: absolute; left: 34px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative; padding-left: 60px; margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+    .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dot timeline */
+    .timeline-dot {
+      position: absolute; left: 26px; top: 6px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold);
+      z-index: 2;
+    }
+    .timeline-item.special .timeline-dot {
+      width: 24px; height: 24px; left: 23px;
+      background: linear-gradient(135deg, #e8c96a, #c9a84c);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201,168,76,0.7); }
+      50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+    }
+
+    .timeline-date {
+      font-size: 0.7rem; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 1.5px; margin-bottom: 6px; font-weight: 600;
+    }
+
+    .timeline-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 16px;
+    }
+    .timeline-item.special .timeline-card {
+      border-color: var(--gold); background: linear-gradient(135deg, #1a1200, #1a1a1a);
+    }
+
+    .timeline-title {
+      font-size: 0.95rem; color: var(--white); margin-bottom: 8px;
+      font-weight: 600; display: flex; align-items: center; gap: 8px;
+    }
+    .timeline-title .icon { font-size: 1.1rem; }
+
+    .timeline-story {
+      font-family: var(--font-main); font-style: italic;
+      font-size: 0.88rem; color: var(--white2); line-height: 1.7;
+    }
+    .timeline-story em { color: var(--gold2); font-style: italic; }
+
+    .timeline-photo {
+      margin-top: 12px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .timeline-photo img {
+      width: 100%; display: block; object-fit: cover;
+    }
+
+    .timeline-end {
+      text-align: center; padding: 32px 20px;
+      font-family: var(--font-main); font-style: italic;
+      color: var(--gold2); font-size: 0.95rem; line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="stars"></div>
+  <nav class="back-nav">
+    <a href="../index.html">← <span>Kembali</span></a>
+  </nav>
+
+  <div class="timeline-hero">
+    <h1>Perjalanan Kita</h1>
+    <p class="subtitle">Dari awal kenal sampai hari ini</p>
+  </div>
+
+  <div class="timeline-container">
+    <div class="timeline-line"></div>
+
+    <!-- PERTAMA KENAL -->
+    <div class="timeline-item special">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Desember 2025</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">✨</span>
+          Pertama Kali Kenal
+        </h3>
+        <p class="timeline-story">
+          Ini awal dari semuanya. Waktu pertama kali kita ngobrol, aku ga pernah nyangka bakal sampai sejauh ini. Kamu cuma <em>someone random</em> yang tiba-tiba jadi <em>someone special</em>.
+        </p>
+        <div class="timeline-photo">
+          <img src="../assets/images/pertama kenal.jpeg" alt="Pertama kenal" onerror="this.parentElement.style.display='none'"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULAI DEKET -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Januari 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">💬</span>
+          Mulai Deket
+        </h3>
+        <p class="timeline-story">
+          Chat pagi, chat siang, chat malam. Kita mulai <em>kebiasaan</em> cerita satu sama lain. Dari hal penting sampai hal yang ga penting sama sekali. Dan entah kenapa aku selalu nunggu notif dari kamu.
+        </p>
+      </div>
+    </div>
+
+    <!-- VIDEO CALL PERTAMA -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Februari 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">📱</span>
+          Video Call Pertama
+        </h3>
+        <p class="timeline-story">
+          Pertama kali video call sama kamu, aku nervous banget. Ga tau harus ngomong apa, tapi anehnya kita bisa ngobrol berjam-jam. Dari situ aku sadar: <em>aku suka dengerin suara kamu</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- JADI PACAR -->
+    <div class="timeline-item special">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">14 Maret 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">💍</span>
+          Hari Pertama Kita
+        </h3>
+        <p class="timeline-story">
+          <em>14 Maret 2026.</em> Hari yang ga akan aku lupa. Kita resmi jadi pacar. LDR Jakarta-Gresik, 700km lebih. Jauh? Iya. Susah? Pasti. Tapi aku percaya kita bisa.
+        </p>
+      </div>
+    </div>
+
+    <!-- KETEMU PERTAMA KALI -->
+    <div class="timeline-item special">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">April 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">✈️</span>
+          Ketemu Pertama Kali
+        </h3>
+        <p class="timeline-story">
+          Setelah berbulan-bulan cuma lewat layar, <em>akhirnya kita ketemu</em>. Kamu datang ke Gresik. Deg-degan, canggung, tapi bahagia banget. Semua perjalanan, usaha, dan waktu yang kamu korbankan — aku hargai semua itu.
+        </p>
+        <div class="timeline-photo">
+          <img src="../assets/images/ketemu.jpeg" alt="Ketemu pertama" onerror="this.parentElement.style.display='none'"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- BERANTEM PERTAMA -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Mei 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">💔</span>
+          Berantem Pertama
+        </h3>
+        <p class="timeline-story">
+          Ga semua manis. Kita pernah berantem, salah paham, ngambek. Tapi dari situ aku belajar: <em>hubungan itu bukan soal ga pernah bertengkar, tapi soal tetap memilih satu sama lain setelah itu</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- KENANGAN MANIS -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Juni - Juli 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">🌙</span>
+          Kenangan yang Terus Bertambah
+        </h3>
+        <p class="timeline-story">
+          Dari video call tengah malam, foto-foto random, voice note dadakan, sampai playlist yang kita share. Setiap hari ada cerita baru. <em>Dan aku masih pengen punya lebih banyak cerita sama kamu</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- HARI INI -->
+    <div class="timeline-item special">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">24 Agustus 2026</p>
+      <div class="timeline-card">
+        <h3 class="timeline-title">
+          <span class="icon">🎂</span>
+          Hari Ini — Ulang Tahunmu
+        </h3>
+        <p class="timeline-story">
+          Selamat ulang tahun, Fitrah. Dari semua timeline yang aku bisa pilih di dunia ini, aku bersyukur timeline aku bersinggungan sama timeline kamu. <em>Dan aku harap kita terus jalan bareng sampai timeline berikutnya, dan yang berikutnya lagi</em>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="timeline-end">
+    Ini bukan akhir cerita.<br/>
+    Ini baru awal dari banyak chapter lainnya.<br/>
+    <span style="color:var(--gold)">To be continued...</span>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../js/app.js"></script>
+</body>
+</html>

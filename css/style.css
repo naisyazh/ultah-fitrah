@@ -1,0 +1,137 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0c0b;
+  --bg2: #1a1816;
+  --bg3: #252220;
+  --white: #f5f0eb;
+  --white2: #ccc5bd;
+  --gold: #d4a76a;
+  --gold2: #e8c17d;
+  --border: #3a352f;
+  --font-main: 'Crimson Text', serif;
+  --font-body: 'Karla', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { 
+  font-family: var(--font-main); 
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+h1 { font-size: 1.75rem; line-height: 1.3; }
+h2 { font-size: 1.4rem; line-height: 1.35; }
+h3 { font-size: 1.15rem; line-height: 1.4; }
+p { font-size: 0.95rem; color: var(--white2); }
+a { color: inherit; text-decoration: none; }
+
+/* ===== LAYOUT ===== */
+.container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+.page-wrap { padding: 24px 0 80px; }
+.section { margin-bottom: 28px; }
+
+/* ===== BACK NAV ===== */
+.back-nav {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem; color: var(--white2);
+  position: sticky; top: 0; background: var(--bg); z-index: 100;
+}
+.back-nav a { display: flex; align-items: center; gap: 6px; }
+.back-nav span { color: var(--gold); }
+
+/* ===== CARD ===== */
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+.card-gold {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(26,21,0,0.4) 0%, var(--bg3) 100%);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 22px; border-radius: 9px; font-size: 0.9rem;
+  font-family: var(--font-body); cursor: pointer; border: none;
+  transition: all 0.15s ease-out; width: 100%; margin-bottom: 10px;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #1a1410; font-weight: 600;
+  box-shadow: 0 2px 8px rgba(212,167,106,0.15);
+}
+.btn-gold:active { transform: scale(0.98); }
+.btn-outline {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--white2);
+}
+.btn-outline:active { border-color: var(--gold); color: var(--gold); }
+.btn-ghost {
+  background: transparent; color: var(--white2); font-size: 0.85rem;
+  padding: 8px 14px;
+}
+
+/* ===== GOLD TEXT ===== */
+.gold { color: var(--gold); }
+.gold2 { color: var(--gold2); }
+.muted { color: var(--white2); }
+.small { font-size: 0.8rem; }
+.center { text-align: center; }
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.mb4 { margin-bottom: 4px; }
+.mb8 { margin-bottom: 8px; }
+.mb16 { margin-bottom: 16px; }
+
+/* ===== DIVIDER ===== */
+.divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ===== BADGE ===== */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.75rem; background: var(--bg3); border: 1px solid var(--border);
+}
+.badge-gold { border-color: var(--gold); color: var(--gold); }
+
+/* ===== TOAST ===== */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--bg3); border: 1px solid var(--gold);
+  color: var(--white); padding: 10px 20px; border-radius: 8px;
+  font-size: 0.85rem; z-index: 9999; transition: transform 0.3s;
+  white-space: nowrap;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== STARS BG ===== */
+.stars-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.star {
+  position: absolute; background: white; border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out alternate;
+}
+@keyframes twinkle { 0% { opacity: 0.1; } 100% { opacity: 0.6; } }
